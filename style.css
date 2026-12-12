@@ -1,0 +1,460 @@
+/* =========================================
+   1. BENGALI CULTURAL COLOR PALETTE & RESET
+   ========================================= */
+:root {
+  --sindoor-red: #8b0000;
+  --crimson-deep: #480303;
+  --altar-gold: #ffd166;
+  --antique-gold: #d4af37;
+  --paan-green: #1b5e20;
+  --ivory-cream: #fffaf0;
+  --parchment: #fdf3e1;
+  --text-dark: #2c0b0e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Cormorant Garamond', sans-serif;
+  background: radial-gradient(circle at top, var(--sindoor-red) 0%, var(--crimson-deep) 85%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-x: hidden;
+}
+
+#petal-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =========================================
+   2. INVITATION WRAPPER & TOP STEP BAR
+   ========================================= */
+.invitation-wrapper {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 760px;
+}
+
+.step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.step-dot {
+  background: rgba(255, 250, 240, 0.14);
+  color: var(--altar-gold);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.step-dot.active,
+.step-dot:hover {
+  background: var(--altar-gold);
+  color: var(--crimson-deep);
+}
+
+/* =========================================
+   3. CARD PAGES & DOUBLE ALPANA BORDER
+   ========================================= */
+.card-page {
+  display: none;
+  background: linear-gradient(160deg, var(--ivory-cream), var(--parchment));
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), 0 0 0 3px var(--antique-gold);
+  cursor: pointer;
+  animation: pageReveal 0.45s ease forwards;
+}
+
+.card-page.active {
+  display: block;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.alpana-border {
+  border: 2.5px dashed var(--sindoor-red);
+  outline: 2px solid var(--antique-gold);
+  outline-offset: -8px;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.sacred-header {
+  color: var(--sindoor-red);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.4rem;
+}
+
+.bengali-sub {
+  display: inline-block;
+  background: var(--sindoor-red);
+  color: var(--altar-gold);
+  padding: 0.3rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.page-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 1.65rem;
+  color: var(--sindoor-red);
+  margin-bottom: 1.25rem;
+  border-bottom: 1.5px solid rgba(139, 0, 0, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+/* =========================================
+   4. PAGE 1: PAAN PATA, TOPOR & NAMES
+   ========================================= */
+.emblem-box {
+  margin: 0.4rem auto 0.8rem;
+}
+
+.wedding-svg {
+  width: 265px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(139, 0, 0, 0.22));
+}
+
+.couple-names {
+  margin: 0.75rem 0 1rem;
+}
+
+.name-display {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.45rem);
+  color: var(--sindoor-red);
+  font-weight: 800;
+}
+
+.weds-script {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: #9c6b19;
+  margin: 0.25rem 0;
+  font-weight: 700;
+}
+
+.motif-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--paan-green);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   5. PAGE 2: FAMILY GRID
+   ========================================= */
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.15rem;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.family-box {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--antique-gold);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+
+.family-box .badge {
+  display: inline-block;
+  background: var(--sindoor-red);
+  color: var(--altar-gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.family-box h3 {
+  font-family: 'Cinzel', serif;
+  color: var(--sindoor-red);
+  margin-bottom: 0.55rem;
+  font-size: 1.2rem;
+}
+
+.family-box p {
+  font-size: 0.94rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   6. PAGE 3: PALKI & WEST BENGAL LOCATION
+   ========================================= */
+.palki-box {
+  margin-bottom: 0.6rem;
+}
+
+.palki-svg {
+  width: 245px;
+  height: auto;
+  filter: drop-shadow(0 5px 10px rgba(139, 0, 0, 0.25));
+}
+
+.venue-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1.5px solid var(--antique-gold);
+  border-radius: 16px;
+  padding: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.venue-card h3 {
+  font-family: 'Cinzel', serif;
+  color: var(--sindoor-red);
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.venue-address {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+}
+
+.landmark {
+  font-size: 0.92rem;
+  color: #5c1a1b;
+  margin-bottom: 1.15rem;
+}
+
+.map-btn {
+  display: inline-block;
+  background: var(--sindoor-red);
+  color: var(--altar-gold);
+  text-decoration: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.map-btn:hover {
+  background: #6b0000;
+  transform: scale(1.03);
+}
+
+/* =========================================
+   7. PAGE 4: INVITATION LETTER
+   ========================================= */
+.letter-body {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.76);
+  border-left: 4px solid var(--sindoor-red);
+  padding: 1.35rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.letter-body p {
+  margin-bottom: 0.85rem;
+}
+
+.salutation {
+  font-weight: 700;
+  color: var(--sindoor-red);
+}
+
+.letter-sign {
+  text-align: right;
+  margin-top: 1rem;
+  margin-bottom: 0 !important;
+  color: var(--sindoor-red);
+}
+
+/* =========================================
+   8. PAGE 5: BENGALI MENU
+   ========================================= */
+.menu-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.menu-group {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--antique-gold);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.menu-group h4 {
+  font-family: 'Cinzel', serif;
+  color: var(--sindoor-red);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.menu-group ul {
+  list-style: none;
+}
+
+.menu-group li {
+  padding: 0.28rem 0;
+  font-size: 0.9rem;
+}
+
+.menu-group li::before {
+  content: '✦ ';
+  color: var(--sindoor-red);
+}
+
+/* =========================================
+   9. PAGE 6: DATE, SCHEDULE & CONTROLS
+   ========================================= */
+.date-banner {
+  background: var(--sindoor-red);
+  color: var(--altar-gold);
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bengali-date {
+  font-size: 0.98rem;
+}
+
+.english-date {
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.schedule-list {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.schedule-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  margin-bottom: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.schedule-list span {
+  background: var(--altar-gold);
+  color: var(--crimson-deep);
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  background: var(--sindoor-red);
+  color: var(--altar-gold);
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-btn.secondary {
+  background: transparent;
+  border: 1.5px solid var(--sindoor-red);
+  color: var(--sindoor-red);
+}
+
+.tap-hint {
+  font-size: 0.86rem;
+  color: #7a2e2e;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.bottom-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  color: var(--altar-gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.nav-arrow {
+  background: rgba(255, 250, 240, 0.14);
+  color: var(--altar-gold);
+  border: 1px solid var(--altar-gold);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nav-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
